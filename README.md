@@ -1,10 +1,14 @@
 # vnavmesh unstuck CN
 
-vnavmesh 的防卡死增强版：寻路卡住时会先自动跳跃，跳不过去就在前方放一块临时屏蔽区并重新算路绕开；界面全中文。
-这是一个 Dalamud（卫月）插件，基于 [awgil/ffxiv_navmesh](https://github.com/awgil/ffxiv_navmesh) 修改，保留原版全部功能，额外加了脱困逻辑和汉化。
+基于 [awgil/ffxiv_navmesh](https://github.com/awgil/ffxiv_navmesh) 的中文导航与主动脱困增强版。支持原版接口和 Navex IPC 兼容。
 
+[更新日志](CHANGELOG.md) · [来源与许可](THIRD_PARTY_NOTICES.md)
 
----
+## 安装与风险
+
+仅启用一个导航插件。请先停用原版 vnavmesh、独立 Navex 和桥接插件。启动时若检测到独立 Navex 已加载，本插件只提供原版接口。兼容模式为通过 DailyRoutines 的依赖检查会修改 OmenTools 的进程内原生代码，卸载时不会自动还原。版本变化可能导致兼容失败，切换版本或回退时请重启游戏。
+
+已离线核对 40 个原版 IPC 和 33 个兼容 IPC 的类型，并测试控制权、计划、网格与模拟路线。尚未完成此版本的游戏内验证。地形、旗标和客户端接管仍可能因地图而异。
 
 ## 在线安装
 
@@ -57,11 +61,11 @@ https://raw.githubusercontent.com/imztm123/ffxiv_vnavmesh-unstuck-CN/main/plugin
 
 ## 和原版的关系
 
-- `InternalName` 保持 `vnavmesh`，所以 BOCCHI、AutoDuty、visland 这些通过 IPC 调用它的插件可以正常工作
+- `InternalName` 保持 `vnavmesh`，保留原版 IPC 名称和签名
 - 代价是不能和官方版同时启用（同名会抢 `/vnav` 和 IPC）
 - 配置目录也是同一个 `pluginConfigs\vnavmesh`，两个版本的设置是共用的
 
-如果只想用原版功能：把「启用自动防卡死」取消勾选即可，其余行为和原版一致。
+取消勾选「启用自动防卡死」可以关闭两阶段脱困。双 IPC 的控制权规则仍然有效。
 
 ---
 
@@ -84,6 +88,6 @@ https://raw.githubusercontent.com/imztm123/ffxiv_vnavmesh-unstuck-CN/main/plugin
 
 ---
 
-## 致谢
+## 鸣谢
 
-核心寻路与网格构建来自 [awgil/ffxiv_navmesh](https://github.com/awgil/ffxiv_navmesh)，本仓库只在其基础上增加了脱困逻辑与中文化。
+感谢 vnavmesh 原作者 veyn 及贡献者、AtmoOmen 的原项目 Navex（BSD-3-Clause）、DotRecast 等。完整声明见[第三方声明](THIRD_PARTY_NOTICES.md)。
